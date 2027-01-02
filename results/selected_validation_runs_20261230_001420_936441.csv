@@ -1,0 +1,4 @@
+model,best_epoch,epochs_run,threshold,exact_match_accuracy,hamming_accuracy,micro_f1,macro_f1,learning_rate,checkpoint_path,training_mode,batch_size,total_optimizer_updates
+GAT,73,123,0.9,0.08985024958402663,0.968628674431503,0.25971370143149286,0.17395605567752717,0.003,c:\Users\rajdeep\Desktop\Capstone Project_GNN\models\gat_aac_minibatch128_20261230_000118_860735\best_model.pt,neighbor_sampling,128.0,7011.0
+GCN,210,260,0.9,0.07570715474209651,0.9717571408763173,0.2376608187134503,0.17086998542823525,0.01,c:\Users\rajdeep\Desktop\Capstone Project_GNN\models\gcn_aac_train60_val10_test30_20261229_220555_698880\best_model.pt,,,
+GraphSAGE,356,400,0.9,0.10981697171381032,0.9734383666112035,0.3196448390677026,0.23612184382826898,0.003,c:\Users\rajdeep\Desktop\Capstone Project_GNN\models\graphsage_aac_train60_val10_test30_20261229_223420_153597\best_model.pt,,,

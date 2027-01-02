@@ -1,0 +1,2 @@
+model,batch_size,learning_rate,best_epoch,epochs_run,total_optimizer_updates,threshold,exact_match_accuracy,hamming_accuracy,micro_f1,macro_f1
+GCN,256,0.01,25,75,2175,0.75,0.064891846921797,0.9679353854686633,0.23899629781982723,0.17098087832829045

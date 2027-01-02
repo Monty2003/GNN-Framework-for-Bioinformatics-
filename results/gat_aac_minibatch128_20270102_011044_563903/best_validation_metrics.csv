@@ -1,0 +1,2 @@
+model,batch_size,learning_rate,best_epoch,epochs_run,total_optimizer_updates,threshold,exact_match_accuracy,hamming_accuracy,micro_f1,macro_f1
+GAT,128,0.003,198,248,14136,0.95,0.11148086522462562,0.9717744731003882,0.3378735515348648,0.27600963744394574

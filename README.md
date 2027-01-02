@@ -1,10 +1,30 @@
 # GNN for Biological Interaction Networks
 
-Capstone project: a Graph Neural Network framework built on the human protein–protein interaction
-network for **protein function prediction** (node classification) and **disease association prediction**.
-Models: GCN, GAT, GraphSAGE · Explanations: GNNExplainer · App: Streamlit (to be moved to React later).
+This capstone compares GCN, GAT and GraphSAGE for human protein molecular function prediction. The next phase concerns protein-disease associations. Disease tables are available for that phase.
 
-Scope: human proteins only (NCBI taxon 9606).
+## Reproduce the saved comparison
+
+1. Clone the repository and complete the environment setup below.
+2. Open [Notebook 29](notebooks/29_final_results_comparison.ipynb) in VS Code, select the project kernel and run all cells. This notebook reads the saved CSV files without fitting models or evaluating the test split again.
+3. For checkpoint verification, use code cells 1-3 of [Notebook 28](notebooks/28_freeze_and_evaluate_422.ipynb). Keep `RUN_FINAL_TEST = False` when reviewing the results. The frozen [selection file](results/frozen_422_pow075_20270102_201504_921318/selection.csv) lists the nine selected checkpoints. The full validation replay uses 27 checkpoints.
+
+The training notebooks can start long jobs. Review the run switches in notebooks 25 and 27 before executing them. Some historical CSVs contain Windows paths from the training computer. Use the run directory under the local `models/` folder to resolve those paths when rerunning earlier experiments. Work on a separate branch for new experiments.
+
+## Protein function results
+
+The graph contains 18,841 human proteins and 266,909 undirected interaction pairs. Each node has 22 sequence features and 400 dipeptide frequencies. The final experiments exclude ESM. The 12,020 proteins with at least one of 96 selected molecular function labels are split into 7,212 training, 3,606 test and 1,202 validation proteins. Feature normalization uses the training nodes.
+
+The table reports percentages averaged over seeds 7, 42 and 123 on one fixed split. The primary rule adds the highest-scoring label only when no score reaches the selected threshold.
+
+| Model | BCE weight exponent | Validation exact | Test exact | Test Hamming | Test micro-F1 | Test macro-F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| GraphSAGE | 0.50 | 18.525 | 17.415 | 97.510 | 44.472 | 34.215 |
+| GCN | 0.75 | 15.308 | 15.326 | 97.028 | 39.988 | 32.912 |
+| GAT | 0.50 | 15.668 | 14.448 | 97.300 | 34.564 | 23.825 |
+
+GraphSAGE matched the complete recorded label set for 628 of 3,606 test proteins per seed on average. Fallback added 109 exact matches per seed and reduced precision by 7.506 percentage points. All evaluated proteins have at least one recorded target. Earlier experiments used a different split of the same collection. Use the same-split comparisons in Notebook 29 when discussing changes.
+
+See the [test summary](results/frozen_422_pow075_20270102_201504_921318/test_summary.csv) for both prediction rules and the [validation summary](results/frozen_422_pow075_20270102_201504_921318/validation_summary.csv) for model selection.
 
 ## Environment
 
@@ -13,7 +33,6 @@ Scope: human proteins only (NCBI taxon 9606).
 | Python | 3.11 (project-local `.venv`) |
 | PyTorch | 2.14.1, CUDA 13.0 build |
 | PyTorch Geometric | 2.8.1 + pyg-lib 0.9.0 |
-| Protein language models | Hugging Face `transformers` (ESM-2, ProtBERT) |
 
 The full list of packages is in `requirements.txt`.
 
@@ -45,11 +64,11 @@ notebooks hide tqdm's "IProgress not found" hint. Don't install ipywidgets back.
 
 ## Folder structure
 
-```
-data/raw/         downloaded datasets (UniProt, STRING, GO, disease data), not committed
-data/processed/   cleaned tables, protein embeddings, graph objects, not committed
-notebooks/        pipeline notebooks, run in order (00_, 01_, ...)
-src/              reusable Python code (models, helpers) shared by the notebooks and the app
-models/           trained model checkpoints, not committed
-results/          figures and metrics
-```
+- `data/raw/` contains source files for UniProt, STRING, GO and disease evidence.
+- `data/processed/` contains feature tables, scalers, graph objects and labels.
+- `notebooks/` contains the analysis, training and evaluation workflow.
+- `models/` contains the original baselines and saved training runs.
+- `results/` contains training histories, comparisons, figures and frozen evaluation tables.
+- `src/` is the location for reusable project code.
+
+The ignore rules exclude new data and model files by default. Git still tracks the artifacts explicitly added for reproducibility. Create a separate local virtual environment on each computer.

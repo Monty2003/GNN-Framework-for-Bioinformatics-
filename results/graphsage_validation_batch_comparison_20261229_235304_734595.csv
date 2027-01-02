@@ -1,0 +1,5 @@
+model,best_epoch,epochs_run,threshold,exact_match_accuracy,hamming_accuracy,micro_f1,macro_f1,training_mode,batch_size,learning_rate,total_optimizer_updates,checkpoint_path
+GraphSAGE,356,400,0.9,0.10981697171381032,0.9734383666112035,0.3196448390677026,0.23612184382826898,full_graph,,0.003,400,c:\Users\rajdeep\Desktop\Capstone Project_GNN\models\graphsage_aac_train60_val10_test30_20261229_223420_153597\best_model.pt
+GraphSAGE,69,119,0.9,0.10399334442595674,0.9739236688851913,0.32153325817361894,0.23719052446344094,neighbor_sampling,128.0,0.003,6783,c:\Users\rajdeep\Desktop\Capstone Project_GNN\models\graphsage_aac_minibatch128_20261229_234439_268315\best_model.pt
+GraphSAGE,135,185,0.9,0.10815307820299501,0.9742356489184693,0.32477856007267775,0.2422208927852513,neighbor_sampling,256.0,0.003,5365,c:\Users\rajdeep\Desktop\Capstone Project_GNN\models\graphsage_aac_minibatch256_20261229_234831_748630\best_model.pt
+GraphSAGE,71,121,0.9,0.10898502495840266,0.9735076955074875,0.3138047138047138,0.2253264226048813,neighbor_sampling,512.0,0.003,1815,c:\Users\rajdeep\Desktop\Capstone Project_GNN\models\graphsage_aac_minibatch512_20261229_235123_819150\best_model.pt

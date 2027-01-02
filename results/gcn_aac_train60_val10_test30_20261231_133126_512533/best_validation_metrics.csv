@@ -1,0 +1,2 @@
+model,best_epoch,epochs_run,threshold,exact_match_accuracy,hamming_accuracy,micro_f1,macro_f1
+GCN,141,191,0.9,0.07903494176372712,0.9716271491957849,0.24631675874769798,0.1804339377284259

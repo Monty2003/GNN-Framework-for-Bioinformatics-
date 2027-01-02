@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein function prediction | Capstone evaluation</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:3% 4%;font:16px/1.46 system-ui, sans-serif;color:#193447}
+header{border-top:6px solid #087565;padding-top:15px}small{font-weight:700;letter-spacing:1.5px;color:#056556}
+h1{font-size:32px;line-height:1.15;margin:12px 0 4px}h2{font-size:20px;margin:24px 0 5px}
+p{margin:6px 0 12px}aside{padding:14px 18px;background:#e8f7f2;border-left:4px solid #087565;margin:14px 0}
+div{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid #d4e1e5}th:first-child{text-align:left}
+thead{background:#17394e;color:white}tbody tr:first-child{background:#eff8f6;font-weight:650}
+footer{margin-top:18px;border-top:1px solid #cbd9de;padding-top:8px;color:#425866;font-size:13px}
+@page{size:A4;margin:12mm}
+@media print{body{font-size:10pt;padding:0;print-color-adjust:exact}h1{font-size:20pt}h2{font-size:12pt;margin-top:12px}table{font-size:8.5pt}th,td{padding:4px}footer{font-size:8.5pt}aside{padding:8px}div{overflow:visible}table,aside{break-inside:avoid}}
+</style><header><small>GNN CAPSTONE &nbsp; / &nbsp; MODEL EVALUATION</small>
+<h1>Predicting molecular functions in human proteins</h1></header>
+<aside><strong>GraphSAGE matched all recorded target labels for 628 of 3,606 test proteins on average (17.415%).</strong> It led all three models on validation and test exact match, micro-F1 and macro-F1 under the selected prediction rule.</aside>
+<p>We trained on 7,212 labelled proteins, selected settings on 1,202 and tested on 3,606 within one interaction graph. Each protein had 422 sequence features and 96 possible labels. GCN used class weights raised to 0.75. GAT and GraphSAGE used square-root weights.</p>
+<h2>Final scores with Top-1 fallback</h2>
+<p>All scores are percentages averaged over seeds 7, 42 and 123. SD measures variation across seeds on this split. The gap is test minus validation exact match in percentage points (pp).</p>
+<div><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Validation exact</th>
+      <th>Test exact</th>
+      <th>Exact SD</th>
+      <th>Gap (pp)</th>
+      <th>Hamming</th>
+      <th>Micro-F1</th>
+      <th>Macro-F1</th>
+    </tr>
+    <tr>
+      <th>Model</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>GraphSAGE</th>
+      <td>18.525</td>
+      <td>17.415</td>
+      <td>0.546</td>
+      <td>-1.109</td>
+      <td>97.510</td>
+      <td>44.472</td>
+      <td>34.215</td>
+    </tr>
+    <tr>
+      <th>GCN</th>
+      <td>15.308</td>
+      <td>15.326</td>
+      <td>0.089</td>
+      <td>0.018</td>
+      <td>97.028</td>
+      <td>39.988</td>
+      <td>32.912</td>
+    </tr>
+    <tr>
+      <th>GAT</th>
+      <td>15.668</td>
+      <td>14.448</td>
+      <td>0.473</td>
+      <td>-1.220</td>
+      <td>97.300</td>
+      <td>34.564</td>
+      <td>23.825</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Exact match requires every label decision to be correct for a protein. Hamming accuracy counts each decision separately, including the many labels absent from the recorded set.</p>
+<h2>How validation exact match changed</h2>
+<p>All four stages use the same split. We added 400 dipeptide frequencies to the original 22 features, changed the class weights, then applied fallback to empty predictions.</p><div><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>22 features</th>
+      <th>422 features</th>
+      <th>Selected weights</th>
+      <th>With fallback</th>
+      <th>Total change (pp)</th>
+    </tr>
+    <tr>
+      <th>Model</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>GraphSAGE</th>
+      <td>10.677</td>
+      <td>13.699</td>
+      <td>15.502</td>
+      <td>18.525</td>
+      <td>7.848</td>
+    </tr>
+    <tr>
+      <th>GCN</th>
+      <td>8.098</td>
+      <td>11.730</td>
+      <td>12.230</td>
+      <td>15.308</td>
+      <td>7.210</td>
+    </tr>
+    <tr>
+      <th>GAT</th>
+      <td>8.763</td>
+      <td>11.009</td>
+      <td>11.342</td>
+      <td>15.668</td>
+      <td>6.905</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>What fallback changed on the test set</h2>
+<p>When no label cleared the threshold, we assigned the highest-scoring label. All extra exact matches came from proteins with one recorded target label. For GraphSAGE, precision fell by 7.506 pp while recall rose by 4.128 pp.</p><div><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Threshold exact</th>
+      <th>Fallback exact</th>
+      <th>Change (pp)</th>
+      <th>Extra matches per seed</th>
+      <th>2+ labels, exact</th>
+    </tr>
+    <tr>
+      <th>Model</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>GraphSAGE</th>
+      <td>14.393</td>
+      <td>17.415</td>
+      <td>3.023</td>
+      <td>109.000</td>
+      <td>12.273</td>
+    </tr>
+    <tr>
+      <th>GCN</th>
+      <td>11.518</td>
+      <td>15.326</td>
+      <td>3.808</td>
+      <td>137.333</td>
+      <td>10.903</td>
+    </tr>
+    <tr>
+      <th>GAT</th>
+      <td>10.446</td>
+      <td>14.448</td>
+      <td>4.003</td>
+      <td>144.333</td>
+      <td>9.730</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Earlier test scores for context</h2>
+<div><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Earlier exact</th>
+      <th>Current exact</th>
+      <th>Earlier Hamming</th>
+      <th>Current Hamming</th>
+    </tr>
+    <tr>
+      <th>Model</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>GraphSAGE</th>
+      <td>8.375</td>
+      <td>17.415</td>
+      <td>96.732</td>
+      <td>97.510</td>
+    </tr>
+    <tr>
+      <th>GCN</th>
+      <td>6.212</td>
+      <td>15.326</td>
+      <td>95.895</td>
+      <td>97.028</td>
+    </tr>
+    <tr>
+      <th>GAT</th>
+      <td>5.768</td>
+      <td>14.448</td>
+      <td>96.149</td>
+      <td>97.300</td>
+    </tr>
+  </tbody>
+</table></div><p>The earlier experiment used a different 70% training, 15% validation and 15% test split of the same collection. The historical scores cannot isolate the effect of tuning. The current test is an internal evaluation on the 60% training, 10% validation and 30% test split.</p>
+<footer>Source files &nbsp;·&nbsp; Notebook 28 frozen results, all_models_aac_vs_dpc and gnn_test_accuracy_comparison. Differences use unrounded scores. The full calculation is in Notebook 29.</footer></html>

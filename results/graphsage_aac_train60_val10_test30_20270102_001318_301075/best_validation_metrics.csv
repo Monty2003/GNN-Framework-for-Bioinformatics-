@@ -1,0 +1,2 @@
+model,best_epoch,epochs_run,threshold,exact_match_accuracy,hamming_accuracy,micro_f1,macro_f1
+GraphSAGE,374,400,0.9,0.10565723793677205,0.972311772046589,0.3364485981308411,0.25785822454909835

@@ -1,0 +1,3 @@
+features,seed,best_epoch,threshold,exact_match_accuracy,hamming_accuracy,micro_f1,macro_f1,checkpoint_path,model,epochs_run
+AAC — 22,42,355,0.9,0.11064891846921797,0.9726064198557959,0.3366211962224554,0.2580212131406218,c:\Users\rajdeep\Desktop\Capstone Project_GNN\models\graphsage_aac_train60_val10_test30_20270102_000157_868146\best_model.pt,,
+AAC + dipeptide — 422,42,292,0.9,0.1447587354409318,0.9763848447032724,0.4354671638698985,0.35582846257720774,c:\Users\rajdeep\Desktop\Capstone Project_GNN\models\graphsage_aac_train60_val10_test30_20270102_004356_735036\best_model.pt,GraphSAGE,342.0

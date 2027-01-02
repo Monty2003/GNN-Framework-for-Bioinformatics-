@@ -1,0 +1,3 @@
+results/frozen_422_pow075_20270102_201504_921318/*.csv text eol=lf
+*.pt binary
+*.parquet binary

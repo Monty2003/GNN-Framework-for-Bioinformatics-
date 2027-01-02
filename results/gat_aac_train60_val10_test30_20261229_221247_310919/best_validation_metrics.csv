@@ -1,0 +1,2 @@
+model,best_epoch,epochs_run,threshold,exact_match_accuracy,hamming_accuracy,micro_f1,macro_f1
+GAT,191,241,0.9,0.08236272878535773,0.9696426095396561,0.2611263446530268,0.18342138386347792

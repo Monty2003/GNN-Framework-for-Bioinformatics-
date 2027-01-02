@@ -1,0 +1,2 @@
+model,batch_size,learning_rate,best_epoch,epochs_run,total_optimizer_updates,threshold,exact_match_accuracy,hamming_accuracy,micro_f1,macro_f1
+GraphSAGE,256,0.003,135,185,5365,0.9,0.10815307820299501,0.9742356489184693,0.32477856007267775,0.2422208927852513
